@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Orders | DZAKI / DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">DZAKI <span>/ DEV</span></a>
+    <nav aria-label="Admin navigation">
+      <a href="index.html">HOME</a><i></i>
+      <a href="admin.html" aria-current="page">ORDERS</a>
+    </nav>
+    <button class="availability" id="adminLogout" type="button"><span></span> <b>LOGOUT</b></button>
+  </header>
+
+  <main class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <span class="login-kicker">ADMIN</span>
+      <h1>ORDERS</h1>
+      <p id="adminEmail">Loading...</p>
+      <nav>
+        <button class="dashboard-nav-item is-active" type="button" data-status="">ALL ORDERS</button>
+        <button class="dashboard-nav-item" type="button" data-status="pending">PENDING</button>
+        <button class="dashboard-nav-item" type="button" data-status="processing">PROCESSING</button>
+        <button class="dashboard-nav-item" type="button" data-status="completed">COMPLETED</button>
+      </nav>
+    </aside>
+
+    <section class="dashboard-content">
+      <div class="dashboard-heading">
+        <div><span>ADMIN PANEL</span><h2 id="adminTitle">ALL ORDERS</h2></div>
+        <b id="adminRole">ADMIN</b>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="dashboard-card"><span>TOTAL ORDERS</span><strong id="totalOrders">0</strong></article>
+        <article class="dashboard-card"><span>PENDING</span><strong id="pendingOrders">0</strong></article>
+        <article class="dashboard-card"><span>PROCESSING</span><strong id="processingOrders">0</strong></article>
+        <article class="dashboard-card"><span>COMPLETED</span><strong id="completedOrders">0</strong></article>
+      </div>
+
+      <div class="admin-tools">
+        <input id="orderSearch" type="search" placeholder="Cari order, kontak, atau layanan" aria-label="Cari order">
+        <button id="refreshOrders" type="button">REFRESH</button>
+      </div>
+
+      <section class="dashboard-table-wrap">
+        <div class="dashboard-table-header"><h3>ORDER LIST</h3></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ORDER</th><th>CONTACT</th><th>SERVICE</th><th>METHOD</th>
+                <th>AMOUNT</th><th>STATUS</th><th>DATE</th><th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="login-modal" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="login-backdrop"></div>
+    <div class="login-panel">
+      <span class="login-kicker">DZAKI / DEV</span>
+      <h2 id="adminLoginTitle">ADMIN LOGIN</h2>
+      <p>Masuk untuk mengelola orderan.</p>
+      <form id="adminLoginForm" novalidate>
+        <label for="adminEmailInput">EMAIL</label>
+        <input id="adminEmailInput" type="email" autocomplete="email" required>
+        <label for="adminPasswordInput">PASSWORD</label>
+        <input id="adminPasswordInput" type="password" autocomplete="current-password" minlength="6" required>
+        <p class="login-message" id="adminLoginMessage" aria-live="polite"></p>
+        <button class="button login-submit" type="submit">LOGIN <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <script src="click-effect.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

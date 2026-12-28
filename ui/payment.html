@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | DZAKI / DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="standalone-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">DZAKI <span>/ DEV</span></a>
+    <nav aria-label="Main navigation">
+      <a href="about.html">ABOUT</a><i></i>
+      <a href="projects.html">PROJECTS</a><i></i>
+      <a href="payment.html">PAYMENT</a><i></i>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <main class="standalone-main">
+    <div class="standalone-heading">
+      <span>PAYMENT / 005</span>
+      <h1>Pay for a project.</h1>
+      <p>Masukkan detail pembayaran untuk proyek atau jasa development.</p>
+    </div>
+
+    <section class="wallet" style="padding:0;">
+      <div class="wallet-panel">
+        <div class="wallet-tabs" role="tablist" aria-label="Payment method">
+          <button class="wallet-tab is-active" type="button" role="tab" aria-selected="true" data-payment-method="qris">QRIS</button>
+          <button class="wallet-tab" type="button" role="tab" aria-selected="false" data-payment-method="bank">BANK</button>
+          <button class="wallet-tab" type="button" role="tab" aria-selected="false" data-payment-method="ewallet">E-WALLET</button>
+        </div>
+
+        <form class="wallet-form" id="paymentForm" novalidate>
+          <input type="hidden" id="paymentMethod" value="qris">
+
+          <label for="paymentName">EMAIL / NOMOR TELEPON</label>
+          <input id="paymentName" name="contact" type="text" placeholder="Masukkan email atau nomor telepon" required>
+
+          <label for="paymentAmount">AMOUNT</label>
+          <div class="amount-field">
+            <span>Rp</span>
+            <input id="paymentAmount" name="amount" type="number" min="10000" step="1000" inputmode="numeric" placeholder="100.000" required>
+          </div>
+
+          <label for="paymentService">SERVICE</label>
+          <select id="paymentService" name="service" required>
+            <option value="">Select service</option>
+            <option value="pawn">SA-MP / open.mp Development</option>
+            <option value="web">Web Development</option>
+            <option value="custom">Custom Project</option>
+          </select>
+
+          <button class="qris-preview" id="qrisPreview" type="button">
+            <img src="images/qris.jpg.jpeg" alt="QRIS payment code">
+            <span>Tap untuk memperbesar QRIS</span>
+          </button>
+
+          <div class="wallet-form-footer">
+            <p id="paymentMessage">Minimum payment: Rp 10.000</p>
+            <button class="button wallet-submit" type="submit">CONTINUE <span>→</span></button>
+          </div>
+        </form>
+
+        <aside class="wallet-summary" aria-live="polite">
+          <span>PAYMENT METHOD</span>
+          <strong id="paymentMethodLabel">QRIS</strong>
+          <div class="summary-row"><span>Service</span><b id="paymentServiceLabel">NOT SELECTED</b></div>
+          <div class="summary-row"><span>Amount</span><b id="paymentAmountLabel">Rp 0</b></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="qris-modal" id="qrisModal" role="dialog" aria-modal="true" aria-labelledby="qrisTitle" hidden>
+    <button class="qris-modal-backdrop" type="button" aria-label="Close QRIS" data-close-qris></button>
+    <div class="qris-modal-panel">
+      <button class="qris-modal-close" type="button" aria-label="Close QRIS" data-close-qris>×</button>
+      <h2 id="qrisTitle">QRIS PAYMENT</h2>
+      <img src="images/qris.jpg.jpeg" alt="QRIS payment code">
+      <p>Scan kode QR dan masukkan nominal sesuai pembayaran.</p>
+    </div>
+  </div>
+
+  <script src="click-effect.js"></script>
+  <script src="payment.js"></script>
+</body>
+</html>
